@@ -6,13 +6,14 @@ inlined as a data: URI. This rewrites each page to reference real files in
 img/ instead, so the HTML stays small and editable. Identical images shared
 between pages are stored once.
 
-Usage:  python3 scripts/extract-images.py            (all *.html in the site root)
+Usage:  python3 scripts/extract-images.py            (all *.html in wip/)
         python3 scripts/extract-images.py page.html  (specific pages)
 """
 import base64, hashlib, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-IMG = ROOT / "img"
+SITE = ROOT / "wip"          # the full site lives here while the coming soon page is up
+IMG = SITE / "img"
 DATA_URI = re.compile(r'data:(image|video)/([a-z0-9+.-]+);base64,([A-Za-z0-9+/=\s]+)')
 EXT = {"jpeg": "jpg", "svg+xml": "svg"}
 
@@ -70,5 +71,5 @@ def main(pages):
 
 
 if __name__ == "__main__":
-    args = [pathlib.Path(a).resolve() for a in sys.argv[1:]] or sorted(ROOT.glob("*.html"))
+    args = [pathlib.Path(a).resolve() for a in sys.argv[1:]] or sorted(SITE.glob("*.html"))
     main(args)

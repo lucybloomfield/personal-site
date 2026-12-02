@@ -5,7 +5,7 @@ Logos arrive in other people's brand colours, or in white for dark backgrounds.
 This turns each one into a single-colour silhouette:
   * white or light logos       -> the whole shape becomes ink
   * coloured / dark logos      -> dark parts become ink, light fills and white boxes drop out
-then trims the empty padding and saves a transparent .webp to img/logos/.
+then trims the empty padding and saves a transparent .webp to wip/img/logos/.
 
 Usage:  python3 scripts/process-logos.py SOURCE_DIR [--colour '#26232a'] [--height 120]
 Needs Pillow (pip3 install pillow).
@@ -42,7 +42,7 @@ def main():
     ap.add_argument("source")
     ap.add_argument("--colour", default="#26232a")
     ap.add_argument("--height", type=int, default=120, help="output height in px (2x display size)")
-    ap.add_argument("--out", default=str(ROOT / "img" / "logos"))
+    ap.add_argument("--out", default=str(ROOT / "wip" / "img" / "logos"))
     args = ap.parse_args()
     out_dir = pathlib.Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)

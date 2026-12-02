@@ -21,8 +21,8 @@ if [ "$(cat CNAME 2>/dev/null)" != "www.lucybloomfield.com.au" ]; then
   exit 1
 fi
 
-# Pasted design exports often embed images as base64; move them into img/ first.
-if grep -l 'data:image/[a-z+.-]*;base64' ./*.html >/dev/null 2>&1; then
+# Pasted design exports often embed images as base64; move them into wip/img/ first.
+if grep -l 'data:image/[a-z+.-]*;base64' wip/*.html >/dev/null 2>&1; then
   echo "Moving embedded images into img/ ..."
   python3 scripts/extract-images.py
 fi

@@ -50,8 +50,15 @@ createServer(async (req, res) => {
   }
   const file = await resolveFile(req.url);
   if (!file || ignored.test(file.slice(root.length))) {
-    res.writeHead(404, { "Content-Type": "text/plain" });
-    return res.end(`404 Not found: ${req.url}`);
+    // Like GitHub Pages: unknown addresses get the site's 404.html (the coming soon page)
+    try {
+      const html = (await readFile(join(root, "404.html"))).toString();
+      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      return res.end(html.replace("</body>", reloadSnippet + "</body>"));
+    } catch {
+      res.writeHead(404, { "Content-Type": "text/plain" });
+      return res.end(`404 Not found: ${req.url}`);
+    }
   }
   const type = types[extname(file).toLowerCase()] || "application/octet-stream";
   let body = await readFile(file);
@@ -63,6 +70,7 @@ createServer(async (req, res) => {
   res.end(body);
 }).listen(port, () => {
   console.log(`Previewing the site at http://localhost:${port}  (Ctrl+C to stop)`);
+  console.log(`Full site (unpublished) at http://localhost:${port}/wip/`);
 });
 
 let timer;

@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) publishes everything in this repo except what's listed here.
+# wip/ holds the full site while it's being reworked: preview it locally, it is not published.
+exclude:
+  - wip/
+  - drafts/
+  - scripts/
+  - README.md
+  - package.json
