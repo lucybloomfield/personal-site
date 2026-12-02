@@ -6,3 +6,4 @@ exclude:
   - scripts/
   - README.md
   - package.json
+  - middleware.js

@@ -1,0 +1,9 @@
+# Only the coming soon page (index.html, 404.html) and middleware.js are published.
+# The full site in wip/ and the tooling stay in the repo but are never deployed.
+wip/
+drafts/
+scripts/
+README.md
+package.json
+_config.yml
+.claude/
