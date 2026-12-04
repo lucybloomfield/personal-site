@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publish the site: commit any changes, push to master, wait for GitHub Pages.
+# Publish the site: commit any changes, push to master, wait for Vercel to deploy it.
 #
 #   npm run deploy                       -> asks for a short description
 #   npm run deploy -- "New hero image"   -> uses that as the commit message
@@ -12,12 +12,6 @@ REPO="lucybloomfield/personal-site"
 branch=$(git branch --show-current)
 if [ "$branch" != "master" ]; then
   echo "You're on '$branch'. The live site publishes from master, so switch with: git switch master"
-  exit 1
-fi
-
-# Without CNAME, GitHub Pages drops the custom domain and the site goes down.
-if [ "$(cat CNAME 2>/dev/null)" != "www.lucybloomfield.com.au" ]; then
-  echo "CNAME is missing or changed. Restore it with: git checkout CNAME"
   exit 1
 fi
 
@@ -47,19 +41,21 @@ if [ -z "$(git log origin/master..HEAD --oneline)" ]; then
   exit 0
 fi
 git push -q origin master
-echo "Pushed. Waiting for GitHub Pages to publish..."
+echo "Pushed. Waiting for Vercel to deploy..."
 
+# Vercel reports each deployment back to GitHub as a commit status.
 if command -v gh >/dev/null 2>&1; then
+  sha=$(git rev-parse HEAD)
   sleep 5
   for _ in $(seq 1 36); do
-    status=$(gh api "repos/$REPO/pages/builds/latest" --jq .status 2>/dev/null || echo unknown)
+    status=$(gh api "repos/$REPO/commits/$sha/status" --jq '[.statuses[] | select(.context | test("vercel"; "i"))][0].state // "pending"' 2>/dev/null || echo unknown)
     case "$status" in
-      built) echo "Live: $SITE"; exit 0 ;;
-      errored) echo "GitHub Pages reported an error. See https://github.com/$REPO/actions"; exit 1 ;;
+      success) echo "Live: $SITE"; exit 0 ;;
+      failure|error) echo "Vercel reported a failed deployment. See https://vercel.com/magicmarketer/personal-site/deployments"; exit 1 ;;
     esac
     sleep 5
   done
-  echo "Still publishing. Check https://github.com/$REPO/actions"
+  echo "Still deploying. Check https://vercel.com/magicmarketer/personal-site/deployments"
 else
   echo "Usually live within a minute: $SITE"
 fi
