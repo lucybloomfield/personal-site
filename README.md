@@ -34,6 +34,32 @@ The full site is in `wip/`, and `.vercelignore` keeps that folder from being pub
 Note: the repo itself is public on GitHub, so anyone browsing the repository can still see what's
 in `wip/`. Only the website hides it.
 
+## Email sign-ups (Resend)
+
+Two forms in `wip/` post to `api/subscribe.mjs` (a Vercel Function), which adds the person to
+Resend as a contact and sends an event that starts that list's welcome automation:
+
+| Form | Event | Resend automation / template |
+| --- | --- | --- |
+| Field Notes (`wip/index.html`) | `field_notes.subscribed` | Field Notes welcome |
+| Create & Sell waitlist (`wip/create-and-sell.html`) | `create_and_sell.waitlist_joined` | Create & Sell waitlist welcome |
+
+- Needs `RESEND_API_KEY` set in the Vercel project's environment variables.
+- The automations must be switched on (Start) in Resend before any email goes out.
+- The email copy is kept in `emails/` for reference. The live versions are the published templates
+  in Resend, so edit them there.
+- `npm run dev` doesn't run `api/`, so the forms only fully work on Vercel.
+
+## Pitch and 1:1 enquiry forms
+
+`wip/collaborate.html` (brands, speaking, podcasts, press) and the 1:1 enquiry form on
+`wip/work-with-me.html` post to `api/pitch.mjs`, which emails the message to you through Resend
+with Reply-To set to the sender.
+
+- Needs `RESEND_API_KEY` and `PITCH_TO_EMAIL` (the inbox pitches go to) in the Vercel project's
+  environment variables. The address is kept out of the code because this repo is public.
+- Optional `PITCH_FROM` overrides the default sender, `website@lucybloomfield.com.au`.
+
 ## Preview locally
 
 ```bash
