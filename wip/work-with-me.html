@@ -209,7 +209,7 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
 <script>document.getElementById('notes-form').addEventListener('submit',async function(e){e.preventDefault();var f=this,b=f.querySelector('button'),st=document.getElementById('notes-status');b.disabled=true;st.textContent='Adding you…';try{var r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({list:'field-notes',email:document.getElementById('notes-email').value,company:f.company.value})});var d=await r.json();if(d.ok){f.reset();st.textContent="You're in. Check your inbox.";}else{st.textContent=d.error;b.disabled=false;}}catch(err){st.textContent='Something went wrong. Please try again.';b.disabled=false;}});</script>
 </div>
 <div style="grid-column: 8 / span 5; position: relative">
-<div class="ph fr" style="aspect-ratio: 4 / 3.3; overflow: visible"><img alt="Portrait listening to music in headphones" src="img/portrait-listening-to-music-in-headphones.webp" style="filter: grayscale(1)"/></div>
+<div class="ph fr" style="aspect-ratio: 4 / 3.3; overflow: visible"><img alt="Lucy walking in chocolate activewear and Converse" src="img/lucy-in-chocolate-activewear-and-converse.webp" style="filter: grayscale(1); object-position: center 12%"/></div>
 <svg aria-hidden="true" class="hide-m" style="position: absolute; left: -110px; bottom: 36px; width: 220px" viewbox="0 0 220 60"><g stroke="#171717" stroke-linecap="round" stroke-width="1.2"><path d="M4 30v0M12 25v10M20 18v24M28 26v8M36 10v40M44 21v18M52 5v50M60 23v14M68 14v32M76 27v6M84 8v44M92 19v22M100 26v8M108 12v36M116 22v16M124 7v46M132 24v12M140 16v28M148 28v4M156 20v20M164 26v8M172 29v2"></path></g></svg>
 </div>
 
