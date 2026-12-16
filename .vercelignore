@@ -6,3 +6,5 @@ scripts/
 README.md
 package.json
 .claude/
+emails/
+archive/
