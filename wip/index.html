@@ -131,7 +131,7 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
 .oh-stage{position:relative;height:clamp(520px,58vw,760px)}
 .oh-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .oh-back{z-index:0}.oh-front{z-index:2;pointer-events:none}
-.oh-stage img{position:absolute;left:50%;bottom:0;height:92%;width:auto;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 18px 24px #39282022)}
+.oh-stage img{position:absolute;left:50%;bottom:0;height:92%;width:auto;transform:translateX(-50%);z-index:1;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 0 .6px #1d1f2b66) drop-shadow(0 18px 24px #39282026)}
 .oh-fig{position:absolute;left:clamp(24px,5vw,76px);bottom:18px;z-index:3}
 .oh-scale{position:absolute;right:clamp(24px,5vw,76px);bottom:18px;z-index:3}
 /* B: two columns */
@@ -142,6 +142,65 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
 .oh-two .oh-fig{left:auto;right:clamp(24px,5vw,76px);bottom:auto;top:24px}
 @media(max-width:900px){.oh-two .oh-grid{grid-template-columns:1fr}.oh-two .oh-stage{border-left:0;height:520px}.oh-two .oh-fig{top:auto;bottom:18px;left:24px;right:auto}}
 @media(max-width:700px){.oh-scale,.oh-aside,.oh-fig{display:none}.oh-stage img{height:86%}.orbit-hero h1{font-size:44px}}
+</style><style id="star-in-image">#about .star-note{background:none!important;border:0!important;box-shadow:none!important;padding:0 0 8px!important;margin:0!important;display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;gap:20px!important;align-items:center}#about .star-note svg{width:100%;height:auto;max-height:170px}#about .star-note p{margin:6px 0 0}@media(max-width:700px){#about .star-note{grid-template-columns:1fr!important}}</style><style id="home-post-its">
+#about .home-credentials>div{--note:#f6e7a1;--fold:#e2cf7c;position:relative;border:0!important;margin:18px 6px 0;z-index:1;
+ padding:clamp(30px,2.6vw,40px) clamp(20px,2vw,30px) clamp(24px,2vw,30px)!important;
+ background-color:var(--note)!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.32'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.22'/%3E%3C/svg%3E"),linear-gradient(180deg,#ffffff38 0,#ffffff1f 52px,#0000000a 53px,transparent 80px,transparent 78%,#3928200d 100%)!important;
+ background-size:220px 220px,100% 100%;
+ box-shadow:0 1px 1px #00000012,0 12px 18px -10px #3928203d,2px 2px 0 -1px #0000000a;
+ transform:rotate(var(--tilt,-1.2deg));transition:transform .35s cubic-bezier(.3,.7,.3,1.3),box-shadow .35s}
+#about .home-credentials>div:hover{transform:rotate(0) translateY(-4px);box-shadow:0 1px 1px #00000012,0 22px 28px -14px #39282048}
+#about .home-credentials>div .mo{opacity:.75}
+#about .home-credentials>div .hd{display:inline-block;transform:rotate(-2deg)}
+/* yellow: bottom-right corner curls up */
+#about .home-credentials>div:nth-child(1){--tilt:-1.6deg;border-radius:0 0 60px 2px / 0 0 14px 2px}
+#about .home-credentials>div:nth-child(1)::after{content:"";position:absolute;right:0;bottom:0;width:46%;height:38px;pointer-events:none;border-radius:0 0 60px 0 / 0 0 14px 0;
+ background:linear-gradient(170deg,transparent 40%,#ffffff40 75%,#0000000d 100%)}
+#about .home-credentials>div:nth-child(1){box-shadow:0 1px 1px #00000012,8px 16px 16px -10px #3928205e}
+/* blue: folded-down triangle corner */
+#about .home-credentials>div:nth-child(2){--note:#cde4f1;--fold:#a9cbe0;--tilt:1.1deg}
+#about .home-credentials>div:nth-child(2)::after{content:"";position:absolute;top:0;right:0;width:44px;height:44px;pointer-events:none;
+ background:linear-gradient(225deg,#f6f2ef 0 50%,var(--fold) 50% 58%,#c2dbea 100%);box-shadow:-3px 3px 5px -2px #3928202e}
+/* pink: a strip of tape, slight curl both bottom corners */
+#about .home-credentials>div:nth-child(3){--note:#f4d0dc;--tilt:-.7deg;border-radius:0 0 18px 18px / 0 0 5px 5px}
+#about .home-credentials>div:nth-child(3)::before{content:"";position:absolute;top:-13px;left:50%;width:104px;height:28px;transform:translateX(-50%) rotate(-3deg);
+ background:linear-gradient(180deg,#ffffff30,#0000000a),#e8dcc0e6;box-shadow:0 1px 3px #3928202e;
+ clip-path:polygon(2% 0,98% 6%,100% 100%,0 94%)}
+@media(prefers-reduced-motion:reduce){#about .home-credentials>div{transition:none}}
+#about .home-credentials{gap:clamp(20px,3vw,40px)!important;align-items:start}#about .home-credentials>div strong{display:block}#about .home-credentials>div{aspect-ratio:1;width:100%;max-width:300px;min-height:0;justify-self:center;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}@media(max-width:700px){#about .home-credentials>div{aspect-ratio:auto;min-height:220px;max-width:320px;width:100%;margin-inline:auto}}
+.about-made{margin-top:clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:28px}.about-made .home-credentials{margin:8px 0 0}.about-made>a.mo{color:inherit}</style><style id="notes-block">#notes{background:#D9C2F4!important;background-image:none!important;border-top:0!important}#notes::after{display:none!important}#notes .mo{color:#392820}#notes input[type=email]{background:transparent;border-color:#392820!important}#notes input::placeholder{color:#59403499}#notes button,#notes [type=submit]{background:#392820!important;color:#F7F6F3!important}#notes .seen-in li{background:#e6d6f8}</style><style id="about-collage">
+#about .about-collage{position:relative;margin-top:-70px;z-index:2}
+#about .about-notes{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 18px!important;padding:0 10px}
+#about .about-notes>div{max-width:none!important;width:auto!important;aspect-ratio:auto!important;min-height:clamp(150px,14vw,210px)!important;justify-content:flex-start!important;padding:clamp(18px,1.8vw,26px)!important;margin:0!important;justify-self:stretch!important}
+#about .about-notes>div strong{font-size:clamp(34px,3.2vw,52px)!important}
+#about .about-notes>div p{font-size:clamp(13px,1.1vw,15px)!important;line-height:1.4;margin:8px 0 0}
+#about .about-notes>div:nth-child(1){--tilt:-4deg;margin-top:0!important}
+#about .about-notes>div:nth-child(2){--tilt:3deg;margin-top:46px!important}
+#about .about-notes>div:nth-child(3){--tilt:-1.5deg;grid-column:1 / -1;width:56%!important;justify-self:center!important;margin-top:-34px!important;aspect-ratio:auto!important;min-height:0!important}
+#about .about-collage-note{display:block;font-size:26px;transform:rotate(-3deg);margin:22px 0 4px 18px;color:#594034}
+#about .about-collage>a.mo{display:inline-block;margin-left:18px;color:inherit}
+@media(max-width:700px){#about .about-collage{margin-top:-40px}#about .about-notes{grid-template-columns:1fr 1fr!important;gap:0 12px!important;padding:0}#about .about-notes>div{min-height:0!important}#about .about-notes>div strong{font-size:30px!important}#about .about-notes>div p{font-size:13px!important}#about .about-notes>div:nth-child(3){width:70%!important;margin-top:18px!important}#about .about-notes>div:nth-child(2){margin-top:28px!important}}
+</style><style id="fn-collage">
+#notes .fn-collage{position:relative;min-height:clamp(440px,40vw,560px)}
+#notes .fn-pol{position:absolute;margin:0;background:#fffdf8;padding:12px 12px 0;box-shadow:0 2px 3px #0000001a,0 18px 30px -14px #39282059;transition:transform .45s cubic-bezier(.3,.7,.3,1.3)}
+#notes .fn-pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85) contrast(.97) sepia(.08)}
+#notes .fn-pol figcaption{font-size:clamp(20px,1.7vw,26px);line-height:1;padding:12px 4px 16px;color:#392820;text-align:center}
+#notes .fn-pol-a{width:58%;left:2%;top:10px;transform:rotate(-5deg);z-index:2}
+#notes .fn-pol-b{width:46%;right:0;top:clamp(120px,12vw,170px);transform:rotate(6deg);z-index:3}
+#notes .fn-pol:hover{transform:rotate(0) translateY(-6px) scale(1.02);z-index:5}
+#notes .fn-tape{position:absolute;top:-12px;left:50%;width:90px;height:26px;transform:translateX(-50%) rotate(-4deg);background:linear-gradient(180deg,#ffffff30,#0000000a),#e8dcc0e6;box-shadow:0 1px 3px #3928202e;clip-path:polygon(2% 0,98% 6%,100% 100%,0 94%);z-index:1}
+#notes .fn-pol-b .fn-tape{transform:translateX(-50%) rotate(5deg);background:linear-gradient(180deg,#ffffff30,#0000000a),#cbe9f7d9}
+#notes .fn-postit{position:absolute;left:6%;bottom:0;width:clamp(130px,12vw,170px);aspect-ratio:1;box-sizing:border-box;padding:18px 16px;font-size:clamp(20px,1.7vw,25px);line-height:1.05;color:#392820;transform:rotate(-3deg);z-index:4;
+ background-color:#f6e7a1;background-image:linear-gradient(180deg,#ffffff38 0,#ffffff1f 22px,#0000000a 23px,transparent 40px);box-shadow:0 1px 1px #00000012,6px 14px 16px -10px #3928205e;border-radius:0 0 40px 2px / 0 0 10px 2px}
+#notes .fn-stamp{position:absolute;right:2%;top:-14px;width:clamp(86px,8vw,112px);transform:rotate(12deg);opacity:.85;z-index:4}
+#notes .fn-wave{position:absolute;right:6%;bottom:18px;width:clamp(140px,14vw,200px);z-index:1}
+#notes .fn-arrow{display:flex;align-items:flex-end;gap:6px;margin:-6px 0 0 clamp(120px,22vw,300px);transform:rotate(-2deg)}
+#notes .fn-arrow svg{width:90px;flex:none;transform:scaleY(-1)}
+#notes .fn-arrow .hd{font-size:26px;color:#392820;line-height:1;padding-bottom:4px}
+@media(max-width:900px){#notes .fn-collage{min-height:480px;margin-top:12px}#notes .fn-arrow{margin-left:40px}}
+@media(max-width:520px){#notes .fn-collage{min-height:400px}#notes .fn-pol-a{width:64%}#notes .fn-pol-b{width:52%;top:120px}#notes .fn-stamp{width:76px}#notes .fn-wave{display:none}}
+@media(prefers-reduced-motion:reduce){#notes .fn-pol{transition:none}}
 </style></head>
 <body class="home-page home-art">
 <div style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 300; color: #171717; background: #F7F6F3">
@@ -161,21 +220,32 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
 </div>
 <div class="oh-stage" aria-hidden="true" data-cx="410" data-rx="330" data-ry="96">
 <svg class="oh-back" viewBox="0 0 820 760" preserveAspectRatio="xMidYMid slice">
-<g stroke="#171717" fill="none" stroke-width=".7">
-<circle cx="410" cy="330" r="205" fill="#CBE9F7" fill-opacity=".55" stroke="none"/>
-<circle cx="410" cy="330" r="205" stroke-dasharray="1 5" stroke-opacity=".5"/>
-<path d="M410 40V760M60 380H760" stroke-dasharray="2 6" stroke-opacity=".35"/>
-<g transform="rotate(-9 410 380)"><path d="M80 380A330 96 0 0 1 740 380" stroke-dasharray="3 5"/><g class="oh-bb"></g></g>
+<g stroke="#1d1f2b" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<filter id="pi-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 .2 0 0 0 0 .3 0 0 0 0 .38 0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="pi-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".01 .3" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 .2 0 0 0 0 .3 0 0 0 0 .38 0 0 0 .4 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="pi-shadow" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx="6" dy="14" stdDeviation="12" flood-color="#392820" flood-opacity=".22"/></filter>
+<linearGradient id="pi-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".13" stop-color="#fff" stop-opacity=".12"/><stop offset=".131" stop-color="#000" stop-opacity=".04"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#392820" stop-opacity=".07"/></linearGradient>
+<clipPath id="pi-clip"><path d="M210 125H552L610 183V535H210Z"/></clipPath>
+</defs>
+<g transform="rotate(-3 410 330)" stroke="none">
+<path d="M210 125H552L610 183V535H210Z" fill="#cde4f1" filter="url(#pi-shadow)"/>
+<g clip-path="url(#pi-clip)"><rect x="210" y="125" width="400" height="410" fill="#cde4f1" filter="url(#pi-grain)" opacity=".45"/><rect x="210" y="125" width="400" height="410" fill="#cde4f1" filter="url(#pi-fibre)" opacity=".35"/><rect x="210" y="125" width="400" height="410" fill="url(#pi-sheen)"/></g>
+<path d="M552 125L552 175Q554 183 610 183Z" fill="#a9cbe0" style="filter:drop-shadow(-3px 3px 3px #3928202e)"/>
+</g>
+
+<path d="M410 40V760M60 380H760" stroke-dasharray="3 8" stroke-opacity=".45"/>
+<g transform="rotate(-9 410 380)"><path d="M80 380A330 96 0 0 1 740 380" stroke-dasharray="6 7"/><g class="oh-bb"></g></g>
 </g>
 <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing=".08em" fill="#171717">
 <text x="422" y="62">y</text><text x="746" y="372">x</text>
-<text x="150" y="118" fill-opacity=".7">☉ YOU ARE HERE</text>
+
 </g>
 </svg>
 <img src="img/lucy-cutout.webp" alt="" width="455" height="1442" fetchpriority="high"/>
 <svg class="oh-front" viewBox="0 0 820 760" preserveAspectRatio="xMidYMid slice">
-<g stroke="#171717" fill="none" stroke-width=".7">
-<g transform="rotate(-9 410 380)"><path d="M740 380A330 96 0 0 1 80 380" stroke-dasharray="3 5"/><path d="M191.8 446.0L176.7 447.9L188.4 457.6" stroke-width="1"/><g class="oh-fb"></g></g>
+<g stroke="#1d1f2b" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 410 380)"><path d="M740 380A330 96 0 0 1 80 380" stroke-dasharray="6 7"/><path d="M191.8 446.0L176.7 447.9L188.4 457.6" stroke-width="2"/><g class="oh-fb"></g></g>
 </g>
 <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing=".08em" fill="#171717">
 <text x="60" y="520">ω = 2π / 365.25 d</text>
@@ -195,14 +265,14 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
     var back=stage.querySelector(".oh-bb"),front=stage.querySelector(".oh-fb");
     var cx=+stage.dataset.cx,rx=+stage.dataset.rx,ry=+stage.dataset.ry,cy=380,rot=-9*Math.PI/180,k=rx/490;
     var earth=mk("g",{});
-    earth.appendChild(mk("circle",{r:24,fill:"#F7F6F3",stroke:"#171717","stroke-width":1}));
-    earth.appendChild(mk("path",{d:"M-24 0H24M0-24C-12-12-12 12 0 24M0-24C12-12 12 12 0 24",stroke:"#171717","stroke-width":.6,fill:"none"}));
-    earth.appendChild(mk("path",{d:"M-14-12c6 2 8 8 4 12s2 10 8 10M6-20c4 6 12 6 14 14",stroke:"#392820","stroke-width":1.2,fill:"none"}));
-    var mo=mk("ellipse",{fill:"none",stroke:"#171717","stroke-width":.6,"stroke-dasharray":"2 4"}),moon=mk("circle",{fill:"#392820"});
+    earth.appendChild(mk("circle",{r:24,fill:"#F7F6F3",stroke:"#1d1f2b","stroke-width":1.9}));
+    earth.appendChild(mk("path",{d:"M-24 0H24M0-24C-12-12-12 12 0 24M0-24C12-12 12 12 0 24",stroke:"#1d1f2b","stroke-width":1.3,fill:"none","stroke-linecap":"round"}));
+    earth.appendChild(mk("path",{d:"M-14-12c6 2 8 8 4 12s2 10 8 10M6-20c4 6 12 6 14 14",stroke:"#392820","stroke-width":1.8,fill:"none","stroke-linecap":"round"}));
+    var mo=mk("ellipse",{fill:"none",stroke:"#1d1f2b","stroke-width":1.4,"stroke-dasharray":"4 5","stroke-linecap":"round"}),moon=mk("circle",{fill:"#f4ebc9",stroke:"#1d1f2b","stroke-width":1.8});
     var el=stage.querySelector(".oh-el"),ml=stage.querySelector(".oh-ml");
     function R(px,py){var dx=px-cx,dy=py-cy;return[cx+dx*Math.cos(rot)-dy*Math.sin(rot),cy+dx*Math.sin(rot)+dy*Math.cos(rot)]}
     function place(t){
-      var a=0.9+t*0.00011,b=t*0.0011,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),s=(1+0.22*Math.sin(a))*(0.85+0.15*k);
+      var a=0.9+t*0.00011,b=t*0.0011,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),s=(1+0.22*Math.sin(a))*(0.85+0.15*k)*1.45;
       var host=Math.sin(a)>0?front:back,mx=x+62*s*Math.cos(b),my=y+20*s*Math.sin(b);
       earth.setAttribute("transform","translate("+x+" "+y+") scale("+s+")");
       mo.setAttribute("cx",x);mo.setAttribute("cy",y);mo.setAttribute("rx",62*s);mo.setAttribute("ry",20*s);
@@ -210,7 +280,7 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
       if(earth.parentNode!==host){host.appendChild(mo);host.appendChild(earth);host.appendChild(moon)}
       if(Math.sin(b)<0)host.insertBefore(moon,earth);else host.appendChild(moon);
       var e=R(x,y),m=R(mx,my);
-      el.setAttribute("x",e[0]-22);el.setAttribute("y",e[1]+40*s);ml.setAttribute("x",m[0]+14);ml.setAttribute("y",m[1]-12);
+      el.setAttribute("x",e[0]-22);el.setAttribute("y",e[1]+34*s);ml.setAttribute("x",m[0]+12*s);ml.setAttribute("y",m[1]-12*s);
     }
     if(reduce){place(1800);return}
     var t0=performance.now(),run=true;
@@ -222,21 +292,36 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
 </script>
 <div class="hero-band">STRATEGY / MARKETING / LAUNCH TIMING / NATURAL CYCLES</div><section class="sec" id="about">
 <div class="w g" style="align-items: center">
-<div style="grid-column:1/span 5;display:grid;gap:20px;align-self:start"><div class="ph" style="aspect-ratio: 4/3"><img alt="Seated portrait in powder blue and chocolate brown" src="img/seated-portrait-in-powder-blue-and-chocolate-bro.webp" style="object-position: center 25%"/></div></div>
+<div style="grid-column:1/span 5;display:grid;gap:20px;align-self:start"><div class="ph" style="aspect-ratio: 4/3"><img alt="Seated portrait in powder blue and chocolate brown" src="img/seated-portrait-in-powder-blue-and-chocolate-bro.webp" style="object-position: center 25%"/></div><div class="about-collage"><div class="home-credentials about-notes"><div><strong class="sf">10,000</strong><p class="p">Customers in 18 months at Trefiel.</p></div><div><strong class="sf">200+</strong><p class="p">Businesses I've worked with.</p></div><div><strong class="sf">18 months</strong><p class="p">From building Magic Marketer to selling it.</p></div></div><span class="hd about-collage-note">a few things I've made happen ↑</span><a class="mo" href="about.html" style="color:inherit">More about me ↗</a></div></div>
 <div style="grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px">
-<span class="mo">01 — Meet Lucy</span>
+<aside aria-label="A personal note about my gifted star" class="star-note" ><svg aria-label="Illustrative celestial diagram, not the actual star location" role="img" viewbox="0 0 440 230"><g fill="none" stroke="#b7b9be" stroke-width=".6"><circle cx="220" cy="115" r="90"></circle><circle cx="220" cy="115" r="60"></circle><circle cx="220" cy="115" r="30"></circle><path d="M30 115H410M220 12V218" stroke-dasharray="3 5"></path><path d="M45 175L105 65L220 115L325 48L390 160" stroke-dasharray="3 4"></path><ellipse cx="220" cy="115" rx="175" ry="38" transform="rotate(-22 220 115)"></ellipse></g><g fill="#594034"><circle cx="45" cy="175" r="2"></circle><circle cx="105" cy="65" r="3"></circle><circle cx="325" cy="48" r="2"></circle><circle cx="390" cy="160" r="2"></circle><circle cx="150" cy="190" r="1.5"></circle><circle cx="350" cy="105" r="1.5"></circle></g><circle cx="220" cy="115" fill="#cbe9f7" opacity=".7" r="22"></circle><path d="M220 96L224 111L239 115L224 119L220 134L216 119L201 115L216 111Z" fill="#594034"></path><path d="M242 125Q270 146 309 142" fill="none" stroke="#594034"></path><text fill="#594034" font-family="Caveat,cursive" font-size="21" x="313" y="147">my star</text></svg><div><span class="mo">PERSONAL STAR / LUCY BLOOMFIELD</span><p class="mo">RA — awaiting certificate<br/>DEC — awaiting certificate</p><p class="mo">Symbolic chart · location unverified</p></div></aside><span class="mo">01 — Meet Lucy</span>
 <h2 class="sf h2">Curious about <em class="hand-head">everything.</em></h2>
 <p class="p">Eleven years in marketing. Coding since I was a little girl. I've built my own businesses, made every mistake worth making, and turned what worked into a process I can run on almost anything.</p>
 <p class="p">I'm obsessed with physics, space and electronic music, because I'm obsessed with <em>why things work.</em> That's the whole game. The magic is just the bit you haven't figured out yet.</p>
-<p class="p">I believe growth comes in cycles. I’m curious about how commercial rhythms connect to the Earth’s orbit around the Sun and the Moon’s monthly cycle. That connection is a working hypothesis behind how I think about timing, positioning and growth.</p><aside aria-label="A personal note about my gifted star" class="star-note" style="margin-top:8px"><svg aria-label="Illustrative celestial diagram, not the actual star location" role="img" viewbox="0 0 440 230"><g fill="none" stroke="#b7b9be" stroke-width=".6"><circle cx="220" cy="115" r="90"></circle><circle cx="220" cy="115" r="60"></circle><circle cx="220" cy="115" r="30"></circle><path d="M30 115H410M220 12V218" stroke-dasharray="3 5"></path><path d="M45 175L105 65L220 115L325 48L390 160" stroke-dasharray="3 4"></path><ellipse cx="220" cy="115" rx="175" ry="38" transform="rotate(-22 220 115)"></ellipse></g><g fill="#594034"><circle cx="45" cy="175" r="2"></circle><circle cx="105" cy="65" r="3"></circle><circle cx="325" cy="48" r="2"></circle><circle cx="390" cy="160" r="2"></circle><circle cx="150" cy="190" r="1.5"></circle><circle cx="350" cy="105" r="1.5"></circle></g><circle cx="220" cy="115" fill="#cbe9f7" opacity=".7" r="22"></circle><path d="M220 96L224 111L239 115L224 119L220 134L216 119L201 115L216 111Z" fill="#594034"></path><path d="M242 125Q270 146 309 142" fill="none" stroke="#594034"></path><text fill="#594034" font-family="Caveat,cursive" font-size="21" x="313" y="147">my star</text></svg><div><span class="mo">PERSONAL STAR / LUCY BLOOMFIELD</span><p class="mo">RA — awaiting certificate<br/>DEC — awaiting certificate</p><p class="mo">Symbolic chart · location unverified</p></div></aside></div>
+<p class="p">I believe growth comes in cycles. I’m curious about how commercial rhythms connect to the Earth’s orbit around the Sun and the Moon’s monthly cycle. That connection is a working hypothesis behind how I think about timing, positioning and growth.</p></div>
 </div>
 </section>
-<section class="sec" id="proof" style="background:#e8e0ef"><div class="w"><span class="mo">02 — A few things I've made happen</span><div class="home-credentials"><div><strong class="sf">10,000</strong><p class="p">Customers in 18 months at Trefiel.</p></div><div><strong class="sf">200+</strong><p class="p">Businesses I've worked with.</p></div><div><strong class="sf">18 months</strong><p class="p">From building Magic Marketer to selling it.</p></div></div><a class="mo" href="about.html" style="color:inherit">More about me ↗</a></div></section>
-<section class="new-spread"><div class="w"><span class="mo">03 — Ways to work with me</span><div class="spread-grid two-ways" style="margin-top:24px;gap:16px"><article class="path-card" style="background:#f4ebc9"><img class="path-photo" src="img/seated-chocolate-editorial-portrait-on-a-chrome.webp" alt="Lucy seated on a chrome chair in chocolate brown" loading="lazy" style="object-position:center 22%"/><span class="mo">01 / ONE-TO-ONE</span><h2 class="sf">Work with me, <em>1:1.</em></h2><p>For women in business who are doing well and want more, without working more. Growth, offers, launch timing and marketing that feels aligned, not forced.</p><a class="action" href="work-with-me.html">Work with me ↗</a></article><article class="path-card" style="background:#FAE8DC"><img class="path-photo" src="img/reflective-portrait-looking-away.webp" alt="Lucy looking away thoughtfully" loading="lazy" style="object-position:center 30%"/><span class="mo">02 / READY-MADE</span><h2 class="sf">Use what <em>I've made.</em></h2><p>Little tools for the moon and the money. No technical know-how needed.</p><a class="action" href="products.html">Explore the products ↗</a></article></div><a class="collab-row" href="collaborate.html"><span class="mo">03 / COLLABORATE</span><span class="sf">Brands, stages <em>&amp; podcasts.</em></span><span class="collab-copy">Partnerships, speaking, podcast guesting and press.</span><span class="collab-cta">Pitch me ↗</span></a></div><style>.collab-row{display:grid;grid-template-columns:180px minmax(0,1.3fr) minmax(0,1.4fr) auto;align-items:center;gap:24px;margin-top:16px;padding:28px clamp(24px,4vw,54px);background:#e8e0ef;color:#171717;text-decoration:none}.collab-row .sf{font-size:clamp(28px,3vw,40px);line-height:1}.collab-row .collab-copy{font-size:15px;line-height:1.5}.collab-row .collab-cta{font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:5px}.collab-row:hover{background:#D9C2F4}@media(max-width:900px){.collab-row{grid-template-columns:1fr;gap:12px}}</style></section>
-<section class="sec gp" id="notes">
+
+<section class="new-spread"><div class="w"><span class="mo">02 — Ways to work with me</span><div class="spread-grid two-ways" style="margin-top:24px;gap:16px"><article class="path-card" style="background:#f4ebc9"><div class="pc-frame"><img class="path-photo" src="img/seated-chocolate-editorial-portrait-on-a-chrome.webp" alt="Lucy seated on a chrome chair in chocolate brown" loading="lazy" style="object-position:center 22%"/></div><span class="mo">01 / ONE-TO-ONE</span><h2 class="sf">Work with me, <em>1:1.</em></h2><p>For women in business who are doing well and want more, without working more. Growth, offers, launch timing and marketing that feels aligned, not forced.</p><a class="action" href="work-with-me.html">Work with me ↗</a></article><article class="path-card" style="background:#FAE8DC"><div class="pc-frame"><img class="path-photo" src="img/reflective-portrait-looking-away.webp" alt="Lucy looking away thoughtfully" loading="lazy" style="object-position:center 30%"/></div><span class="mo">02 / READY-MADE</span><h2 class="sf">Use what <em>I've made.</em></h2><p>Little tools for the moon and the money. No technical know-how needed.</p><a class="action" href="products.html">Explore the products ↗</a></article></div><a class="collab-row" href="collaborate.html"><span class="pc-frame collab-photo"><img src="img/playful-editorial-portrait-in-sunglasses.webp" alt="Lucy in sunglasses, ready for the mic" loading="lazy"/></span><span class="mo">03 / COLLABORATE</span><span class="sf">Brands, stages <em>&amp; podcasts.</em></span><span class="collab-copy">Partnerships, speaking, podcast guesting and press.</span><span class="collab-cta">Pitch me ↗</span></a><div class="seen-in" style="margin-top:clamp(40px,5vw,64px)"><span class="mo">As seen in</span><ul><li><img src="img/logos/hacker-news.webp" alt="Hacker News" loading="lazy"/></li><li class="tall"><img src="img/logos/indie-hackers.webp" alt="Indie Hackers" loading="lazy"/></li><li class="tall"><img src="img/logos/starter-story.webp" alt="Starter Story" loading="lazy"/></li><li><img src="img/logos/startups-fm.webp" alt="Startups.fm" loading="lazy"/></li><li><img src="img/logos/trustmrr.webp" alt="TrustMRR" loading="lazy"/></li><li><img src="img/logos/shipfast.webp" alt="ShipFast" loading="lazy"/></li><li class="tall"><img src="img/logos/signal-not-noise.webp" alt="Signal Not Noise" loading="lazy"/></li><li class="tall"><img src="img/logos/tiny-startups.webp" alt="Tiny Startups" loading="lazy"/></li><li class="tall"><img src="img/logos/ecommerce-tech.webp" alt="eCommerce Tech" loading="lazy"/></li><li><img src="img/logos/aussie-biz-chic.webp" alt="Aussie Biz Chic" loading="lazy"/></li><li class="tall"><img src="img/logos/stone-and-chalk.webp" alt="Stone &amp; Chalk" loading="lazy"/></li><li><img src="img/logos/thinclab.webp" alt="ThincLab" loading="lazy"/></li></ul></div></div><style>.collab-row{display:grid;grid-template-columns:180px minmax(0,1.3fr) minmax(0,1.4fr) auto;align-items:center;gap:24px;margin-top:16px;padding:28px clamp(24px,4vw,54px);background:#e8e0ef;color:#171717;text-decoration:none}.collab-row .sf{font-size:clamp(28px,3vw,40px);line-height:1}.collab-row .collab-copy{font-size:15px;line-height:1.5}.collab-row .collab-cta{font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:5px}.collab-row:hover{background:#D9C2F4}@media(max-width:900px){.collab-row{grid-template-columns:1fr;gap:12px}}</style><style id="card-hover">
+.pc-frame{overflow:hidden;width:100%;margin-bottom:28px}
+.pc-frame .path-photo{margin:0!important;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.path-card,.collab-row{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .35s}
+.path-card:hover,.collab-row:hover{transform:translateY(-5px);box-shadow:0 18px 30px -16px #39282040}
+.path-card:hover .path-photo,.collab-row:hover .collab-photo img{transform:scale(1.04)}
+.path-card[style*="#f4ebc9"]:hover{background:#efe0ad!important}
+.path-card[style*="#FAE8DC"]:hover{background:#f6dcc9!important}
+.path-card .action,.collab-row .collab-cta{transition:transform .3s}
+.path-card:hover .action,.collab-row:hover .collab-cta{transform:translateX(4px)}
+.collab-row{grid-template-columns:150px 150px minmax(0,1.3fr) minmax(0,1.3fr) auto!important;padding-left:0!important;overflow:hidden}
+.collab-row .collab-photo{margin:-28px 0;align-self:stretch;height:calc(100% + 56px);min-height:150px}
+.collab-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;max-height:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:900px){.collab-row{grid-template-columns:1fr!important;padding-left:clamp(24px,4vw,54px)!important}.collab-row .collab-photo{margin:-28px calc(-1*clamp(24px,4vw,54px)) 8px;width:auto;height:auto;aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.path-card,.collab-row,.pc-frame img,.collab-photo img,.path-card .action,.collab-row .collab-cta{transition:none}}
+</style></section>
+<section class="sec" id="notes">
 <div class="w g" style="align-items: center; row-gap: 72px">
 <div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 26px">
-<span class="mo">04 — Notes from Lucy</span>
+<span class="mo">03 — Notes from Lucy</span>
 <h2 class="sf h2">Field <em class="hand-head">Notes.</em></h2>
 <p class="p">Not ready to work together? Get inside my head instead. Strategy, growth and effective pathways to success: the exact plays I’ve used in my own businesses and teach others to use in theirs.</p>
 <p class="p">Real tactics, real numbers, and whatever I'm testing right now. Sent regularly-ish. Worth opening every single time.</p>
@@ -246,14 +331,19 @@ posthog.init('phc_tjA9XYmGC827sy7hCPiNTsLGv2uLSTx9bEnfgHq928Bk', {api_host: 'htt
 <button style="height: 52px; padding: 0 26px; border: 0; background: #CBE9F7; font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer; color: #171717" type="submit">Let me in →</button>
 <input aria-hidden="true" autocomplete="off" name="company" style="position:absolute;left:-9999px" tabindex="-1" type="text"/>
 <p id="notes-status" role="status" style="flex-basis: 100%; margin: 0; font-size: 14px"></p>
-</form>
+</form><div class="fn-arrow" aria-hidden="true"><svg viewBox="0 0 120 70"><path d="M110 8C84 6 46 14 28 44" fill="none" stroke="#392820" stroke-width="2" stroke-linecap="round"/><path d="M20 34l7 12 12-6" fill="none" stroke="#392820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hd">pop your email in, it’s free</span></div>
 <script>document.getElementById('notes-form').addEventListener('submit',async function(e){e.preventDefault();var f=this,b=f.querySelector('button'),st=document.getElementById('notes-status');b.disabled=true;st.textContent='Adding you…';try{var r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({list:'field-notes',email:document.getElementById('notes-email').value,company:f.company.value})});var d=await r.json();if(d.ok){f.reset();st.textContent="You're in. Check your inbox.";}else{st.textContent=d.error;b.disabled=false;}}catch(err){st.textContent='Something went wrong. Please try again.';b.disabled=false;}});</script>
 </div>
 <div style="grid-column: 8 / span 5; position: relative">
-<div class="ph fr" style="aspect-ratio: 4 / 3.3; overflow: visible"><img alt="Portrait listening to music in headphones" src="img/portrait-listening-to-music-in-headphones.webp" style="filter: grayscale(1)"/></div>
-<svg aria-hidden="true" class="hide-m" style="position: absolute; left: -110px; bottom: 36px; width: 220px" viewbox="0 0 220 60"><g stroke="#171717" stroke-linecap="round" stroke-width="1.2"><path d="M4 30v0M12 25v10M20 18v24M28 26v8M36 10v40M44 21v18M52 5v50M60 23v14M68 14v32M76 27v6M84 8v44M92 19v22M100 26v8M108 12v36M116 22v16M124 7v46M132 24v12M140 16v28M148 28v4M156 20v20M164 26v8M172 29v2"></path></g></svg>
+<div class="fn-collage">
+<figure class="fn-pol fn-pol-a"><span class="fn-tape"></span><img alt="Lucy listening to music in headphones" src="img/portrait-listening-to-music-in-headphones.webp" style="object-position:center 30%" loading="lazy"/><figcaption class="hd">in the zone</figcaption></figure>
+<figure class="fn-pol fn-pol-b"><span class="fn-tape"></span><img alt="Lucy reclining in chocolate brown" src="img/overhead-reclining-chocolate-editorial-portrait.webp" style="object-position:center 30%" loading="lazy"/><figcaption class="hd">sunday planning</figcaption></figure>
+<div class="fn-postit hd">real numbers.<br/>real tests.<br/>no fluff.</div>
+<svg aria-hidden="true" class="fn-stamp" viewBox="0 0 120 120"><defs><path id="fn-ring" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><g fill="none" stroke="#392820" stroke-width="1.6"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="30" stroke-dasharray="2 4"/></g><text font-family="IBM Plex Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="#392820"><textPath href="#fn-ring">FIELD NOTES · SENT REGULARLY-ISH ·</textPath></text><path d="M66 46a15 15 0 1 0 0 28a12 12 0 1 1 0-28z" fill="#392820"/></svg><svg aria-hidden="true" class="fn-wave" viewBox="0 0 220 60"><g stroke="#392820" stroke-linecap="round" stroke-width="1.8"><path d="M4 30v0M12 25v10M20 18v24M28 26v8M36 10v40M44 21v18M52 5v50M60 23v14M68 14v32M76 27v6M84 8v44M92 19v22M100 26v8M108 12v36M116 22v16M124 7v46M132 24v12M140 16v28M148 28v4M156 20v20M164 26v8M172 29v2"/></g></svg>
 </div>
-<div class="seen-in"><span class="mo">As seen in</span><ul><li><img src="img/logos/hacker-news.webp" alt="Hacker News" loading="lazy"/></li><li class="tall"><img src="img/logos/indie-hackers.webp" alt="Indie Hackers" loading="lazy"/></li><li class="tall"><img src="img/logos/starter-story.webp" alt="Starter Story" loading="lazy"/></li><li><img src="img/logos/startups-fm.webp" alt="Startups.fm" loading="lazy"/></li><li><img src="img/logos/trustmrr.webp" alt="TrustMRR" loading="lazy"/></li><li><img src="img/logos/shipfast.webp" alt="ShipFast" loading="lazy"/></li><li class="tall"><img src="img/logos/signal-not-noise.webp" alt="Signal Not Noise" loading="lazy"/></li><li class="tall"><img src="img/logos/tiny-startups.webp" alt="Tiny Startups" loading="lazy"/></li><li class="tall"><img src="img/logos/ecommerce-tech.webp" alt="eCommerce Tech" loading="lazy"/></li><li><img src="img/logos/aussie-biz-chic.webp" alt="Aussie Biz Chic" loading="lazy"/></li><li class="tall"><img src="img/logos/stone-and-chalk.webp" alt="Stone &amp; Chalk" loading="lazy"/></li><li><img src="img/logos/thinclab.webp" alt="ThincLab" loading="lazy"/></li></ul></div>
+
+</div>
+
 </div>
 </section>
 
