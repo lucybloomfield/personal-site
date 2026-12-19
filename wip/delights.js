@@ -9,7 +9,7 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var css =
-    ".moon-today{display:flex;align-items:center;gap:12px;margin-top:22px}" +
+    ".moon-today{display:flex;align-items:center;gap:12px;margin-top:6px}" +
     ".moon-today svg{width:30px;height:30px;flex:none}" +
     ".moon-today span{display:block}" +
     ".af-moons{display:flex;justify-content:center;gap:14px;padding:18px 0 0}" +
@@ -69,7 +69,8 @@
     if (/^(Australia|Antarctica|Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Apia|Noumea|Efate)|America\/(Argentina|Santiago|Sao_Paulo|Montevideo|Asuncion|La_Paz|Lima)|Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Lusaka)|Indian\/(Mauritius|Reunion))/.test(tz)) {
       el.querySelector("svg").style.transform = "scaleX(-1)";
     }
-    brand.appendChild(el);
+    var soc = brand.querySelector(".socials");
+    if (soc) brand.insertBefore(el, soc); else brand.appendChild(el);
   })();
 
   /* 2. Stats count up */
