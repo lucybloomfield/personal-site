@@ -1,4 +1,4 @@
-// Pitch form endpoint for wip/collaborate.html (Vercel Function, no dependencies).
+// Pitch form endpoint for wip/collaborate.html and the buyer form on wip/products.html (Vercel Function, no dependencies).
 //
 // POST /api/pitch  { "name", "email", "type", "organisation", "link", "message", "company" }
 //
@@ -11,7 +11,7 @@
 //   PITCH_FROM      - optional; defaults to an address on the verified domain
 // "company" is a hidden honeypot field: bots fill it in, people never see it.
 
-const TYPES = ["1:1 strategy", "Brand partnership", "Speaking", "Podcast guest", "Media or press", "Something else"];
+const TYPES = ["1:1 strategy", "Brand partnership", "Speaking", "Podcast guest", "Media or press", "Buying a product", "Something else"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FROM = process.env.PITCH_FROM || "Lucy Bloomfield website <website@lucybloomfield.com.au>";
 
