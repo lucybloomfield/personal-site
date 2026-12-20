@@ -74,7 +74,7 @@
   })();
 
   /* 2. Stats count up */
-  document.querySelectorAll(".home-credentials strong, .facts strong").forEach(function (el) {
+  document.querySelectorAll(".home-credentials strong, .facts strong, #about .ab2 li strong, #about.ab2 li strong").forEach(function (el) {
     var m = el.textContent.match(/^([\d,]+)(.*)$/);
     if (!m) return;
     var target = parseInt(m[1].replace(/,/g, ""), 10), rest = m[2], comma = m[1].indexOf(",") > -1;

@@ -1,0 +1,65 @@
+/* Torn paper, Blu Tack and cut-out stickers, shared by every page */
+.layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sticker{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 14px #39282040)}
+/* collage: everything is placed in % of a 1000 x 900 canvas */
+.cx{position:relative;width:100%;aspect-ratio:10/9;align-self:end}
+.cx>img{position:absolute;display:block;max-width:none;height:auto}
+/* print: straight white border, photo inside, grey tack peeking out behind the top */
+.tp{position:relative;margin:0;filter:drop-shadow(0 2px 2px #3928201f) drop-shadow(0 14px 16px #39282033);transform:rotate(var(--tilt,-1.5deg));transition:transform .45s cubic-bezier(.3,.7,.3,1.3)}
+.tp:hover{transform:rotate(0)}
+.tp:before{content:"";position:absolute;top:-8px;left:var(--tack,62%);width:46px;height:16px;border-radius:60% 48% 0 0/100% 100% 0 0;background:linear-gradient(#d0ccc6,#8d8780);transform:rotate(-3deg)}
+.tp-sheet{position:relative;display:block;background:#fdfcf8;padding:11px}
+.tp-sheet img{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:var(--ar,4/5);object-fit:cover}
+.tp figcaption{position:absolute;left:26px;bottom:24px;color:#F7F6F3;text-shadow:0 1px 6px #1d1f2b80}
+/* cut-out with a white outline on two torn coloured sheets (photos never get torn edges) */
+.cp{position:relative;margin:0}.cp-art{position:relative;display:block}.cp-art>img{position:absolute;display:block;height:auto;max-width:none}.cp figcaption{margin:12px 0 0;font-size:10px}
+/* page heroes */
+.paper-hero{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);border-bottom:1px solid #d9d8d4}
+.paper-hero .ph-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding:72px 24px 72px var(--edge,48px)}
+.paper-hero h1{margin:0;line-height:.96;font-weight:400;letter-spacing:-.03em;font-size:clamp(48px,5.4vw,84px)}
+.paper-hero p{margin:0;font-size:17px;line-height:1.6;max-width:430px}
+.ph-btn{background:#392820;color:#F7F6F3!important;text-decoration:none;padding:18px 26px;font-size:15px;font-weight:500}
+.ph-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.hero-orbit{position:absolute;background:#fdfcf8;padding:10px 12px 8px;text-align:center;transform:rotate(3deg);box-shadow:0 2px 3px #0000001a,0 14px 22px -10px #39282059}
+.hero-orbit svg{display:block;width:100%;height:auto}
+.hero-orbit span{font:500 9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em}
+/* heroes sit straight on the grid paper (replaces the old painted strips) */
+#top#top.gp{background:var(--paper);background-image:linear-gradient(#a8a9bd16 1px,transparent 1px),linear-gradient(90deg,#a8a9bd16 1px,transparent 1px);background-size:20px 20px}
+#top#top .two:before{display:none}
+#top#top .two>div:first-child,#top#top .two>div:nth-child(2){background:none!important}
+#top#top .cx{order:0!important;padding:0!important;border:0!important;background:none!important;clip-path:inset(-80px -80px 0 -80px)}
+#top#top .two>div:nth-child(2){justify-content:flex-end}
+@media(max-width:900px){
+.paper-hero{grid-template-columns:1fr}
+.paper-hero .ph-copy{padding:48px var(--edge,24px) 28px}
+.hero-orbit span{display:none}}
+#process .diagram-torn{min-width:0;position:relative;z-index:2;width:128%;margin:0 -28% -18px 0;align-self:end}
+#process .diagram-torn .cp{background:none!important;padding:0!important;border:0!important;box-shadow:none!important;width:100%;max-width:none;margin:0!important}
+#process .diagram-torn figcaption{position:static;color:#392820;text-shadow:none;font-size:10px;margin:8px 0 0 10px}
+@media(max-width:900px){#process .chapter-visual:has(.diagram-torn){display:block!important}#process .diagram-torn{width:64%;margin:16px 0 0 auto}}
+/* Field Notes: layered sheets and a cut-out standing inside the folder */
+#notes.filed{padding-bottom:0!important}
+#notes .w>div:first-child{padding-bottom:clamp(54px,6vw,94px)}
+#notes .w>div:last-child{align-self:end}
+#notes .fn-lay{aspect-ratio:10/11;clip-path:inset(-80px -60px 0 -60px);width:118%;margin:-24px 0 0 -14%}
+#notes .fn-lay .fn-postit{left:-3%;top:9%;bottom:auto;width:30%;padding:0;transform:rotate(-7deg)}
+#notes .fn-lay .fn-cycle{position:absolute;inset:9% 0 0 8%;width:84%;height:auto;transform:none}
+@media(max-width:900px){#notes .w>div:first-child{padding-bottom:0}#notes .fn-lay{width:100%;margin:28px 0 0}}
+/* Ways to work with me: grid paper that runs up behind the folder tab, no rules */
+.new-spread.new-spread{background:var(--paper);background-image:linear-gradient(#a8a9bd16 1px,transparent 1px),linear-gradient(90deg,#a8a9bd16 1px,transparent 1px);background-size:20px 20px}
+.new-spread .seen-in{border-top:0!important;padding-top:0!important}
+section:has(+#notes){border-bottom:0!important}
+#notes#notes{box-shadow:none}
+.new-spread:has(+#notes){padding-bottom:calc(clamp(48px,8vw,110px) + 44px)}.new-spread+#notes.filed{margin-top:0}
+#faq#faq{border-bottom:0!important}#faq:after{content:"";display:block;height:44px}#faq~#notes#notes{margin-top:0}
+.new-spread{position:relative;isolation:isolate;overflow:hidden}
+.new-spread:after{content:"";position:absolute;z-index:-1;right:-60px;top:-55px;width:clamp(150px,18vw,250px);aspect-ratio:1;background:var(--coffee) center/contain no-repeat;transform:rotate(14deg);opacity:.9;pointer-events:none}
+/* Field Notes folder: milk chocolate */
+#notes#notes{--file:#594034;--file-ink:#F7F6F3;background:#594034!important;color:#F7F6F3}
+#notes#notes .mo,#notes#notes .p,#notes#notes .p a,#notes#notes h2,#notes#notes .fn-arrow .hd,#notes#notes #notes-status{color:#F7F6F3!important}
+#notes#notes .hand-head{color:#CBE9F7!important}
+#notes#notes input[type=email]{border-color:#F7F6F3!important;color:#F7F6F3!important}
+#notes#notes input::placeholder{color:#F7F6F3b3}
+#notes#notes button[type=submit]{background:#CBE9F7!important;color:#171717!important}
+#notes#notes .fn-arrow path{stroke:#F7F6F3}
+@media(prefers-reduced-motion:reduce){.tp{transition:none}}
