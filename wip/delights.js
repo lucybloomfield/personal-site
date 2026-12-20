@@ -89,7 +89,7 @@
         el.textContent = fmt(Math.round(target * e));
         if (k < 1) requestAnimationFrame(tick);
       })(t0);
-    });
+    }, el.closest(".facts-bar") ? "0px" : undefined);
   });
 
   /* 3. Application progress waxes like the moon */
@@ -135,7 +135,7 @@
 
   /* 5. Notebook diagrams trace themselves in */
   if (!reduce) {
-    document.querySelectorAll(".notebook figure, .science-margin figure").forEach(function (fig, fi) {
+    document.querySelectorAll(".notebook figure, .science-margin figure, .sheet .yr").forEach(function (fig, fi) {
       var shapes = fig.querySelectorAll("path, ellipse, circle, polyline, line, rect");
       var texts = fig.querySelectorAll("text, figcaption");
       shapes.forEach(function (s) {
