@@ -13,6 +13,7 @@ The full site is in `wip/`, and `.vercelignore` keeps that folder from being pub
 | Path | What it is |
 | --- | --- |
 | `index.html`, `404.html` | The coming soon page (live). |
+| `privacy.html` | The privacy policy (live at `/privacy`). Keep its wording the same as `wip/privacy.html`. |
 | `middleware.js` | DataFast bot tracking (see below). |
 | `robots.txt`, `sitemap.xml` | For search engines and AI crawlers. |
 | `wip/` | The full site: `index.html`, `create-and-sell.html`, `work-with-me.html` and `img/`. **Not published.** |
