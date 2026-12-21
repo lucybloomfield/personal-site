@@ -299,14 +299,15 @@ document.querySelectorAll('.vd-in[data-yt]').forEach(function(b){b.addEventListe
 #why-me .pm-sign{display:block;margin-top:6px;font-size:36px;color:#392820;transform:rotate(-3deg);transform-origin:left}
 #why-me .pm-side{position:relative;display:flex;flex-direction:column;align-items:center}
 #why-me .pm-photo{margin:0;width:100%;max-width:420px}
-#why-me .pm-photo img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px #00000040)}
-#why-me .pm-note{position:relative;margin:-40px 0 0 30%;width:min(210px,62%);aspect-ratio:1;box-sizing:border-box;display:flex;align-items:center;padding:26px 20px 16px;background:#f6e7a1;box-shadow:0 1px 1px #00000012,0 12px 18px -10px #3928203d;transform:rotate(3deg);z-index:2}
+
+#why-me .pm-photo img.sticker{filter:drop-shadow(0 8px 12px #39282038)!important}
+#why-me .pm-note{position:relative;margin:-70px 0 0 34%;width:min(210px,62%);aspect-ratio:1;box-sizing:border-box;display:flex;align-items:center;padding:26px 20px 16px;background:#f6e7a1;box-shadow:0 1px 1px #00000012,0 12px 18px -10px #3928203d;transform:rotate(3deg);z-index:2}
 #why-me .pm-note::before{content:"";position:absolute;top:-8px;left:50%;width:36px;height:9px;transform:translateX(-50%) rotate(-3deg);border-radius:62% 48% 0 0 / 100% 100% 0 0;background:radial-gradient(ellipse at 38% 35%,#d9d6d0 0 14%,#b4b0a9 45%,#958f88 80%,#86817a 100%);box-shadow:inset -2px -1px 2px #6d686155,inset 1px 1px 1px #ffffff70}
 #why-me .pm-note span{font-size:clamp(34px,3.2vw,42px);line-height:.95;color:#392820}
 @media(max-width:900px){#why-me .pm-grid{grid-template-columns:1fr}#why-me .pm-side{order:-1}#why-me .pm-photo{max-width:300px}#why-me .pm-note{margin:-30px 0 0 34%;width:190px}#why-me .pm-note span{font-size:30px}}
 @media(max-width:600px){#why-me .pm-letter{background-image:none;padding:40px 22px 30px;transform:none}#why-me .pm-letter p{font-size:16px}}
 </style>
-<section class="sec gp" id="why-me"><div class="w pm-grid">
+<section class="sec" id="why-me"><div class="w pm-grid">
 <article class="pm-letter"><span class="mo">06 — Why I care</span>
 <h2 class="sf h2">I’m not interested in being busy <em class="hand-head">for the rest of my life.</em></h2>
 <p class="pm-big">I love business. I love making things, solving problems, writing code, developing ideas and understanding why people buy.</p>
@@ -314,7 +315,7 @@ document.querySelectorAll('.vd-in[data-yt]').forEach(function(b){b.addEventListe
 <p>Becoming a mother changed how I think about time and ambition. I haven’t become less ambitious. I’ve become far more interested in how well I use what I have.</p>
 <p>I want to know how much value I can create without putting more and more of myself into it. It’s a question I’m exploring through my own businesses, and one I increasingly help other founders answer.</p>
 <span class="hd pm-sign">Lucy x</span></article>
-<div class="pm-side"><figure class="pm-photo"><img src="img/lucy-cut-floor.webp" width="822" height="986" alt="Lucy sitting on the floor, barefoot and relaxed, smiling" loading="lazy"/></figure>
+<div class="pm-side"><figure class="cp pm-photo"><span class="cp-art" style="aspect-ratio:1000/1150"><svg class="layer" viewBox="0 0 1000 1150" aria-hidden="true"><g transform="rotate(4.5 500 450)"><rect x="100" y="40" width="820" height="960" fill="#f4d0dc" filter="url(#sh)"/><rect x="100" y="40" width="820" height="960" fill="#f4d0dc" filter="url(#gr)" opacity=".5"/></g><g transform="rotate(-3 495 597.5)"><path d="M770 78c0-22 16-32 38-31s36 10 38 32z" fill="url(#tk)"/><rect x="70" y="69" width="850" height="1057" fill="#fdfcf8" filter="url(#sh)"/><rect x="80" y="79" width="830" height="1037" fill="#d9c9ee"/><rect x="80" y="79" width="830" height="1037" fill="#d9c9ee" filter="url(#gr)" opacity=".5"/></g></svg><img class="sticker" src="img/lucy-cut-floor.webp" width="822" height="986" alt="Lucy sitting on the floor, barefoot and relaxed, smiling" style="left:4%;bottom:6%;width:92%" loading="lazy"/></span></figure>
 <div class="pm-note"><span class="hd">more value.<br/>less of me.<br/>still ambitious.</span></div></div>
 </div></section>
 
