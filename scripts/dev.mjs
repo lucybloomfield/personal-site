@@ -50,7 +50,7 @@ createServer(async (req, res) => {
   }
   const file = await resolveFile(req.url);
   if (!file || ignored.test(file.slice(root.length))) {
-    // Like GitHub Pages: unknown addresses get the site's 404.html (the coming soon page)
+    // Like GitHub Pages: unknown addresses get the site's 404.html (page not found)
     try {
       const html = (await readFile(join(root, "404.html"))).toString();
       res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
@@ -70,7 +70,6 @@ createServer(async (req, res) => {
   res.end(body);
 }).listen(port, () => {
   console.log(`Previewing the site at http://localhost:${port}  (Ctrl+C to stop)`);
-  console.log(`Full site (unpublished) at http://localhost:${port}/wip/`);
 });
 
 let timer;

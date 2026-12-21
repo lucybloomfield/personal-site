@@ -1,4 +1,4 @@
-// Pitch form endpoint for wip/collaborate.html (Vercel Function, no dependencies).
+// Pitch form endpoint for collaborate.html and work-with-me.html (Vercel Function, no dependencies).
 //
 // POST /api/pitch  { "name", "email", "type", "organisation", "link", "budget", "message", "company" }
 //

@@ -1,5 +1,5 @@
-# Only the coming soon page (index.html, 404.html), privacy.html and middleware.js are published.
-# The full site in wip/ and the tooling stay in the repo but are never deployed.
+# The site pages at the root, img/, api/ and middleware.js are published.
+# Work in progress (wip/), the old coming soon page (archive/) and tooling are never deployed.
 wip/
 drafts/
 scripts/

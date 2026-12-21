@@ -2,6 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.lucybloomfield.com.au/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lucybloomfield.com.au/about</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lucybloomfield.com.au/work-with-me</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lucybloomfield.com.au/products</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lucybloomfield.com.au/collaborate</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lucybloomfield.com.au/privacy</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lucybloomfield.com.au/terms</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
