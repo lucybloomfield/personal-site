@@ -1,11 +1,14 @@
 // Sign-up endpoint for the website's opt-in forms (Vercel Function, no dependencies).
 //
-// POST /api/subscribe  { "email": "...", "list": "field-notes" | "create-and-sell", "company": "" }
+// POST /api/subscribe  { "email": "...", "list": "field-notes" | "create-and-sell" | "case-study-…", "company": "" }
 //
 // 1. Adds the person to Resend as a contact (fine if they're already there).
 // 2. Sends the list's event to Resend, which starts that list's welcome automation:
 //      field-notes      -> event "field_notes.subscribed"       -> Field Notes welcome email
 //      create-and-sell  -> event "create_and_sell.waitlist_joined" -> Create & Sell waitlist email
+//      case-study-trefiel        -> event "case_study.trefiel_requested"        -> Trefiel case study email
+//      case-study-10k-customers  -> event "case_study.10k_customers_requested"  -> 10k Customers case study email
+//      case-study-magic-marketer -> event "case_study.magic_marketer_requested" -> Magic Marketer case study email
 //
 // Needs the RESEND_API_KEY environment variable in Vercel (a "Sending access" or
 // "Full access" key from resend.com/api-keys). "company" is a hidden honeypot field:
@@ -14,6 +17,9 @@
 const LISTS = {
   "field-notes": "field_notes.subscribed",
   "create-and-sell": "create_and_sell.waitlist_joined",
+  "case-study-trefiel": "case_study.trefiel_requested",
+  "case-study-10k-customers": "case_study.10k_customers_requested",
+  "case-study-magic-marketer": "case_study.magic_marketer_requested",
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
