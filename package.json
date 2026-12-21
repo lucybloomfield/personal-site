@@ -1,7 +1,7 @@
 {
   "name": "personal-site",
   "private": true,
-  "description": "lucybloomfield.com.au, published from the master branch by GitHub Pages",
+  "description": "lucybloomfield.com.au, published from the master branch by Vercel",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "images": "python3 scripts/extract-images.py",

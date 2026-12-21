@@ -16,13 +16,12 @@ The full site is live. Every page sits at the root and links to the others with 
 | `privacy.html`, `terms.html` | Legal pages (live at `/privacy` and `/terms`). |
 | `404.html` | The "page not found" page. It uses root-relative links (`/about`, `/img/...`) so it works at any address. |
 | `paper.css`, `delights.js`, `img/` | Shared styles, small interactions and images (only images the pages use). |
-| `api/` | Vercel Functions for the pitch, 1:1 and sign-up forms (see below). |
+| `api/` | Vercel Function for the pitch and 1:1 forms (see below). |
 | `middleware.js` | DataFast bot tracking (see below). |
 | `robots.txt`, `sitemap.xml` | For search engines and AI crawlers. |
-| `wip/` | Work in progress and unused images. **Not published** (`.vercelignore`). |
-| `archive/` | Old versions, including the coming soon page in `archive/coming-soon/`. Not published. |
+| `wip/` | Work in progress. **Not published** (`.vercelignore`). |
 | `drafts/` | Design mockups. Ignored by git. |
-| `scripts/` | Preview server, image tools and deploy script. |
+| `scripts/` | Preview server, image tool and deploy script. |
 
 ## Analytics and bot tracking
 
@@ -36,24 +35,7 @@ The full site is live. Every page sits at the root and links to the others with 
   `x-datafast-bot: reported`.
 
 Note: the repo itself is public on GitHub, so anyone browsing the repository can still see what's
-in `wip/` and `archive/`. Only the website hides them.
-
-## Email sign-ups (Resend)
-
-Sign-up forms post to `api/subscribe.mjs` (a Vercel Function), which adds the person to
-Resend as a contact and sends an event that starts that list's welcome automation:
-
-| Form | Event | Resend automation / template |
-| --- | --- | --- |
-| Field Notes (not used on the site right now: the "Get inside my head" blocks link to Substack) | `field_notes.subscribed` | Field Notes welcome |
-| Create & Sell waitlist (archived page) | `create_and_sell.waitlist_joined` | Create & Sell waitlist welcome |
-| Case studies: `case-study-trefiel`, `case-study-10k-customers`, `case-study-magic-marketer` (not on the site yet) | `case_study.*_requested` | To be set up |
-
-- Needs `RESEND_API_KEY` set in the Vercel project's environment variables.
-- The automations must be switched on (Start) in Resend before any email goes out.
-- The email copy is kept in `emails/` for reference. The live versions are the published templates
-  in Resend, so edit them there.
-- `npm run dev` doesn't run `api/`, so the forms only fully work on Vercel.
+in `wip/` and in the git history (including the old coming soon page). Only the website hides them.
 
 ## Pitch and 1:1 enquiry forms
 
@@ -84,12 +66,6 @@ npm run images
 ```
 
 That moves base64-embedded images into `img/`, named after their alt text.
-
-To recolour logos to the site's ink colour:
-
-```bash
-python3 scripts/process-logos.py path/to/folder-of-pngs
-```
 
 ## Deploy
 

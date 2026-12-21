@@ -6,7 +6,7 @@
 // reply goes straight back to them.
 //
 // Environment variables (Vercel project settings):
-//   RESEND_API_KEY  - the same key api/subscribe.mjs uses
+//   RESEND_API_KEY  - your Resend API key
 //   PITCH_TO_EMAIL  - the inbox pitches go to (kept out of this public repo)
 //   PITCH_FROM      - optional; defaults to an address on the verified domain
 // "company" is a hidden honeypot field: bots fill it in, people never see it.

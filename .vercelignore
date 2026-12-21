@@ -1,10 +1,8 @@
 # The site pages at the root, img/, api/ and middleware.js are published.
-# Work in progress (wip/), the old coming soon page (archive/) and tooling are never deployed.
+# Work in progress (wip/), drafts and tooling are never deployed.
 wip/
 drafts/
 scripts/
 README.md
 package.json
 .claude/
-emails/
-archive/
