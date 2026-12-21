@@ -1,6 +1,6 @@
 // Pitch form endpoint for wip/collaborate.html (Vercel Function, no dependencies).
 //
-// POST /api/pitch  { "name", "email", "type", "organisation", "link", "message", "company" }
+// POST /api/pitch  { "name", "email", "type", "organisation", "link", "budget", "message", "company" }
 //
 // Emails the pitch to Lucy through Resend, with Reply-To set to the sender so a
 // reply goes straight back to them.
@@ -11,7 +11,9 @@
 //   PITCH_FROM      - optional; defaults to an address on the verified domain
 // "company" is a hidden honeypot field: bots fill it in, people never see it.
 
-const TYPES = ["1:1 strategy", "Brand partnership", "Speaking", "Podcast guest", "Media or press", "Something else"];
+const TYPES = ["1:1 strategy", "Brand partnership", "Speaking", "Guest workshop (program, mastermind or membership)", "Podcast guest", "Media or press", "Something else"];
+// Collaboration pitches must come with a paid budget; the 1:1 application form sends none.
+const BUDGETS = ["Under $1,000", "$1,000 to $2,500", "$2,500 to $5,000", "$5,000 to $10,000", "$10,000+"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FROM = process.env.PITCH_FROM || "Lucy Bloomfield website <website@lucybloomfield.com.au>";
 
@@ -42,9 +44,12 @@ export async function POST(request) {
   const organisation = clean(data?.organisation, 160);
   const link = clean(data?.link, 300);
   const message = clean(data?.message, 5000);
+  const budget = BUDGETS.includes(data?.budget) ? data.budget : "";
 
   if (!name || !message) return json(400, { ok: false, error: "Please add your name and a short pitch." });
   if (!EMAIL.test(email)) return json(400, { ok: false, error: "Please check your email address." });
+  if (type !== "1:1 strategy" && !budget)
+    return json(400, { ok: false, error: "I only take on paid collaborations, so please choose a budget." });
   if (!process.env.RESEND_API_KEY || !process.env.PITCH_TO_EMAIL) {
     console.error("pitch: RESEND_API_KEY or PITCH_TO_EMAIL is not set");
     return json(500, { ok: false, error: "The form isn't working right now. Please try again later." });
@@ -56,6 +61,7 @@ export async function POST(request) {
     ["Email", email],
     ["Organisation", organisation || "—"],
     ["Link", link || "—"],
+    ...(budget ? [["Budget (AUD)", budget]] : []),
   ];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${message}`;
   const html =
