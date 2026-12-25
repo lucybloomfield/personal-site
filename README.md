@@ -16,6 +16,8 @@ The full site is live. Every page sits at the root and links to the others with 
 | `privacy.html`, `terms.html` | Legal pages (live at `/privacy` and `/terms`). |
 | `404.html` | The "page not found" page. It uses root-relative links (`/about`, `/img/...`) so it works at any address. |
 | `paper.css`, `delights.js`, `img/` | Shared styles, small interactions and images (only images the pages use). |
+| `analytics.js` | Google Analytics and Meta Pixel. Only runs on the live domain, never in local previews. |
+| `img/share/` | Link preview images (1200x630) for each page. |
 | `api/` | Vercel Function for the pitch and 1:1 forms (see below). |
 | `middleware.js` | DataFast bot tracking (see below). |
 | `robots.txt`, `sitemap.xml` | For search engines and AI crawlers. |
